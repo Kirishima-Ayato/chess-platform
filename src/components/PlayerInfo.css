@@ -1,0 +1,90 @@
+/* 玩家条：与棋盘同宽，1px 线分隔，不使用卡片阴影/圆角 */
+.player {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  width: var(--board);
+  padding: 6px 0;
+}
+
+.player__avatar {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--ink);
+  font-family: var(--font-serif);
+  font-size: 17px;
+  line-height: 1;
+}
+
+.player--w .player__avatar {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.player--b .player__avatar {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.player__id {
+  min-width: 0;
+}
+
+.player__name {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+}
+
+.player__meta {
+  margin-top: 3px;
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.player__state {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.player__dot {
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--ink);
+  background: transparent;
+}
+
+.player__dot.is-on {
+  background: var(--ink);
+}
+
+.player.is-active .player__name {
+  font-style: italic;
+}
+
+@media (max-width: 860px) {
+  .player {
+    padding: 4px 0;
+  }
+
+  .player__name {
+    font-size: 16px;
+  }
+
+  .player__avatar {
+    width: 34px;
+    height: 34px;
+    font-size: 15px;
+  }
+}

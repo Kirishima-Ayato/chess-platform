@@ -1,0 +1,75 @@
+.status__headline {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.status__headline--check {
+  font-style: italic;
+}
+
+.status__headline--over {
+  font-style: italic;
+  letter-spacing: -0.02em;
+}
+
+.status__detail {
+  margin-top: 8px;
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* 回合指示：两个格子，轮到谁谁反白 */
+.status__turn {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 14px;
+  border: 1px solid var(--rule);
+}
+
+.status__turn-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.status__turn-cell + .status__turn-cell {
+  border-left: 1px solid var(--rule);
+}
+
+.status__turn-cell.is-on {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.status__chip {
+  width: 9px;
+  height: 9px;
+  border: 1px solid currentColor;
+}
+
+.status__chip--w {
+  background: var(--paper);
+}
+
+.status__chip--b {
+  background: var(--ink);
+}
+
+.status__turn-cell.is-on .status__chip--w {
+  background: var(--paper);
+}
+
+.status__turn-cell.is-on .status__chip--b {
+  background: var(--paper);
+  border-color: var(--paper);
+}

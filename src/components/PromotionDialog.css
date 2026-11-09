@@ -1,0 +1,87 @@
+/* 升变弹层：盖住棋盘，白底 + 1px 黑框，四个方块选项 */
+.promo {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.86);
+  line-height: 1.45;
+}
+
+.promo__panel {
+  width: min(100% - 24px, 340px);
+  border: 1px solid var(--ink);
+  background: var(--paper);
+}
+
+.promo__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.promo__options {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.promo__option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 4px 9px;
+  border-right: 1px solid #e4e4e4;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.promo__option:last-child {
+  border-right: 0;
+}
+
+.promo__option:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.promo__glyph {
+  display: block;
+  width: 44px;
+  height: 44px;
+}
+
+.promo__glyph svg {
+  width: 100%;
+  height: 100%;
+}
+
+.promo__option:hover .promo__glyph svg path,
+.promo__option:hover .promo__glyph svg g {
+  stroke: #ffffff;
+}
+
+.promo__label {
+  font-size: 8px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: inherit;
+}
+
+.promo__cancel {
+  width: 100%;
+  padding: 10px 12px;
+  border-top: 1px solid var(--rule);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-align: left;
+}
+
+.promo__cancel:hover {
+  background: var(--ink);
+  color: var(--paper);
+}

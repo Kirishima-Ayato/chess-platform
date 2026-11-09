@@ -1,0 +1,55 @@
+.moves {
+  max-height: 236px;
+  overflow-y: auto;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ink) transparent;
+}
+
+.moves::-webkit-scrollbar {
+  width: 6px;
+}
+
+.moves::-webkit-scrollbar-thumb {
+  background: var(--ink);
+}
+
+.moves::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.moves__row {
+  display: grid;
+  grid-template-columns: 28px 1fr 1fr;
+  align-items: center;
+  border-top: 1px solid #ececec;
+}
+
+.moves__row:first-child {
+  border-top: 0;
+}
+
+.moves__no {
+  font-size: 9px;
+  color: var(--muted);
+}
+
+.moves__san {
+  padding: 4px 6px;
+  letter-spacing: 0.02em;
+  min-height: 22px;
+}
+
+.moves__san.is-current {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.moves__empty {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--muted);
+  padding: 2px 0 4px;
+}

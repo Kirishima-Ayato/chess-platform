@@ -1,0 +1,257 @@
+/* ==========================================================================
+   页面骨架：导航 / 报头 / 三栏网格（竖向细线 + 左侧竖排文字 + 右侧信息栏）
+   整页只有 1px 黑线做分隔，没有卡片、没有阴影、没有圆角
+   ========================================================================== */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  background: var(--paper);
+}
+
+/* ---------- 报头：大号衬线标题 + 右侧小字说明 ---------- */
+.masthead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 14px 24px 12px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.masthead__kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 7px;
+}
+
+.masthead__rule {
+  display: block;
+  width: 28px;
+  height: 1px;
+  background: var(--rule);
+}
+
+.masthead__title {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(30px, 4.4vw, 50px);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+}
+
+.masthead__title em {
+  font-style: italic;
+}
+
+.masthead__note {
+  flex-shrink: 0;
+  text-align: right;
+  font-size: 9px;
+  line-height: 1.7;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ---------- 主网格：竖线把页面切成 3 块 ---------- */
+.stage {
+  flex: 1;
+  display: grid;
+  grid-template-columns: var(--rail-w) minmax(0, 1fr) var(--panel-w);
+  align-items: stretch;
+}
+
+/* 左侧竖排文字 */
+.rail {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 0;
+  border-right: 1px solid var(--rule);
+}
+
+.rail__text {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 8px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* 中间：玩家条 + 棋盘，棋盘是视觉中心 */
+.board-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px 24px;
+  min-width: 0;
+}
+
+.board-frame {
+  width: var(--board);
+  border: 1px solid var(--ink);
+  background: var(--paper);
+}
+
+/* 右侧信息栏 */
+.panel {
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--rule);
+  min-width: 0;
+}
+
+.panel__section {
+  padding: 13px 16px 15px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.panel__section:last-child {
+  border-bottom: 0;
+}
+
+/* 棋谱区域吃掉剩余高度，让右栏不出现突兀的空白 */
+.panel__section--record {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.panel__section--record .moves {
+  flex: 1 1 auto;
+  min-height: 96px;
+  max-height: none;
+}
+
+.panel__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 11px;
+}
+
+/* ---------- 页脚：三等分，细线分隔 ---------- */
+.footer {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--rule);
+  font-size: 8px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.footer span {
+  padding: 9px 16px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.footer span + span {
+  border-left: 1px solid var(--rule);
+}
+
+/* ---------- 响应式：窄屏时信息栏移到棋盘下方 ---------- */
+@media (max-width: 1100px) {
+  .stage {
+    grid-template-columns: var(--rail-w) minmax(0, 1fr);
+  }
+
+  .panel {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    flex-wrap: wrap;
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .panel__section {
+    flex: 1 1 260px;
+    border-bottom: 0;
+    border-right: 1px solid var(--rule);
+  }
+
+  .panel__section:last-child {
+    border-right: 0;
+  }
+
+  .panel__section--legend {
+    margin-top: 0;
+    flex: 1 1 100%;
+    border-right: 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .panel__section--legend .legend {
+    grid-template-columns: repeat(4, auto);
+    gap: 20px;
+  }
+
+  .panel__section--record .moves {
+    max-height: 150px;
+  }
+}
+
+@media (max-width: 860px) {
+  .masthead {
+    padding: 12px 16px 10px;
+  }
+
+  .masthead__note {
+    display: none;
+  }
+
+  .stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rail {
+    display: none;
+  }
+
+  .board-area {
+    padding: 12px;
+  }
+
+  .panel {
+    flex-direction: column;
+  }
+
+  .panel__section {
+    border-right: 0;
+    border-bottom: 1px solid var(--rule);
+    flex: 0 0 auto;
+  }
+
+  .panel__section--legend {
+    border-bottom: 0;
+  }
+
+  .panel__section--record .moves {
+    min-height: 0;
+  }
+
+  .panel__section--legend .legend {
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+
+  .footer {
+    grid-template-columns: 1fr;
+  }
+
+  .footer span + span {
+    border-left: 0;
+    border-top: 1px solid #ececec;
+  }
+}

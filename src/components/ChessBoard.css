@@ -1,0 +1,15 @@
+/* 棋盘外壳：位置参照物，供升变弹层绝对定位 */
+.board-shell {
+  position: relative;
+  width: 100%;
+  line-height: 0; /* 去掉棋盘下方多出的行高 */
+}
+
+.board-shell svg {
+  display: block;
+}
+
+/* 棋子光标：轮到走棋的一方才显示可拖动 */
+.board-shell [data-square] {
+  cursor: pointer;
+}

@@ -1,0 +1,45 @@
+/* 控制按钮：直角、1px 黑框、全大写，hover 反白 —— 极简 + 粗野主义的落点 */
+.controls {
+  display: grid;
+  gap: 7px;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 12px;
+  border: 1px solid var(--rule);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.btn:disabled {
+  border-color: #d8d8d8;
+  color: #b5b5b5;
+  cursor: not-allowed;
+}
+
+.btn--solid {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.btn--solid:hover:not(:disabled) {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.btn__hint {
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  opacity: 0.55;
+}

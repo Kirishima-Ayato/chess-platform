@@ -1,0 +1,56 @@
+.panel__section--legend {
+  margin-top: auto;
+  border-bottom: 0;
+}
+
+.legend {
+  display: grid;
+  gap: 7px;
+}
+
+.legend__row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.legend__swatch {
+  position: relative;
+  flex-shrink: 0;
+  width: 15px;
+  height: 15px;
+  background: var(--sq-light);
+  border: 1px solid #dcdcdc;
+}
+
+.legend__swatch--dot::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.legend__swatch--ring::after {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+}
+
+.legend__swatch--selected {
+  box-shadow: inset 0 0 0 2px #000000, inset 0 0 0 4px #ffffff, inset 0 0 0 5px #000000;
+}
+
+.legend__swatch--last {
+  background: #d6d6d6;
+  border-color: #c9c9c9;
+}
+
+.legend__text {
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
