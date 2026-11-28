@@ -28,6 +28,8 @@ to their respective code.
 (selection → legal moves → last move → check) in `src/chess/boardStyles.ts`
 was designed after studying its behaviour. No code was copied or linked.
 
+Built with AI assistance from natural-language prompts; no code was copied from other projects.
+
 
 ## notice
 Copyright (c) Cburnett. All rights reserved.
