@@ -22,6 +22,13 @@ to their respective code.
   Multi-licensed; this project elects the **BSD 3-Clause** option:
 
 
+## Design inspiration (no code used)
+
+- **lichess-org/chessground** (GPL-3.0) — the layered square-highlight ordering
+(selection → legal moves → last move → check) in `src/chess/boardStyles.ts`
+was designed after studying its behaviour. No code was copied or linked.
+
+
 ## notice
 Copyright (c) Cburnett. All rights reserved.
 Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
